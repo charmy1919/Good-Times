@@ -140,7 +140,12 @@ def delete_menu_item(item_id):
     conn=get_db(); cur=conn.execute("DELETE FROM menu_items WHERE id=?",(item_id,)); conn.commit(); conn.close()
     if cur.rowcount==0: return jsonify(error="Menu item not found"),404
     return jsonify(deleted=True)
+import os
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="127.0.0.1",port=5000,debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
